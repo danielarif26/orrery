@@ -1,0 +1,15 @@
+{
+  "name": "orrery",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Orrery — a local, private agent operating system. Every model and agent (Claude, Codex/ChatGPT OAuth, Ollama, OmniRoute + any OpenAI-compatible gateway) orbiting one dashboard: goal mode, mastermind, kanban, content studio, a 3D memory galaxy over your Obsidian vault, and knowledge grounding. No API keys required.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+workspace/chats/
+workspace/goals/
+data/memory.jsonl
+data/kanban.json
+
+# runtime data (keys, memory, boards)
+data/engines-custom.json
+data/routines.json
+data/agents.json
+data/settings.json
+
+# The Loop writes here — exclude if you dont want agent notes in git-tracked vault
+# (vault is gitignored anyway; this documents the folder)

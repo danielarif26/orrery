@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orrery — Agent Operating System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='%23FFB454'/></svg>">
+</head>
+<body>
+<div class="shell">
+  <nav class="rail">
+    <div class="rail-brand">
+      <div class="orbit-mark"><span class="sun"></span><span class="planet"></span></div>
+      <div class="brand-text">Orrery</div>
+    </div>
+
+    <div class="rail-group">Workspace</div>
+    <button class="rail-item active" data-view="chat"><span class="ri-ico">◉</span>Mission Control</button>
+    <button class="rail-item" data-view="mastermind"><span class="ri-ico">◎</span>Mastermind</button>
+    <button class="rail-item" data-view="goals"><span class="ri-ico">⟳</span>Goal Mode</button>
+    <button class="rail-item" data-view="kanban"><span class="ri-ico">☰</span>Kanban</button>
+    <button class="rail-item" data-view="routines"><span class="ri-ico">⏱</span>Routines</button>
+    <button class="rail-item" data-view="workspace"><span class="ri-ico">▣</span>Builds</button>
+
+    <div class="rail-group">Agents</div>
+    <button class="rail-item" data-view="agents"><span class="ri-ico">✧</span>Roster</button>
+    <button class="rail-item" data-view="seo"><span class="ri-ico">⌕</span>SEO Office</button>
+    <button class="rail-item" data-view="video"><span class="ri-ico">▶</span>Video Studio</button>
+
+    <div class="rail-group">Studio</div>
+    <button class="rail-item" data-view="studio"><span class="ri-ico">◈</span>Content Studio</button>
+
+    <div class="rail-group">Self</div>
+    <button class="rail-item" data-view="galaxy"><span class="ri-ico">✦</span>Memory</button>
+    <button class="rail-item" data-view="knowledge"><span class="ri-ico">⌘</span>Knowledge</button>
+    <button class="rail-item" data-view="settings"><span class="ri-ico">⚙</span>Settings</button>
+
+    <div class="rail-foot" id="engineDots" title="Engine status"></div>
+  </nav>
+
+  <!-- ────────────────────────── Mission Control ─────────────────────── -->
+  <main class="view active" id="view-chat">
+    <header class="view-head">
+      <div>
+        <h1>Mission Control</h1>
+        <p class="sub">Orrery — every model and agent orbiting one dashboard. Your existing logins, no API keys required.</p>
+      </div>
+      <div class="tier-switcher" id="tierSwitcher"></div>
+    </header>
+    <div class="chat-scroll" id="chatLog">
+      <div class="chat-empty" id="chatEmpty">
+        <div class="orbit-hero">
+          <div class="oh-sun"></div>
+          <div class="oh-ring r1"><i></i></div>
+          <div class="oh-ring r2"><i></i></div>
+          <div class="oh-ring r3"><i></i></div>
+        </div>
+        <h2>Pick a mind. Give an order.</h2>
+        <p>Sol frontier · Terra on OAuth · Luna free &amp; local · your own APIs in Settings</p>
+      </div>
+    </div>
+    <footer class="composer">
+      <textarea id="chatInput" rows="2" placeholder="Ask anything — build, analyze, write…"></textarea>
+      <div class="composer-side">
+        <select id="agentSelect" title="Agent profile"></select>
+        <select id="engineSelect" title="Engine / model"></select>
+        <div class="row-h">
+          <label class="ground-toggle" title="Ground the answer in your Obsidian vault + graphify graphs"><input type="checkbox" id="groundChk"> 🧠 Knowledge</label>
+          <button id="sendBtn" class="btn-solar">Send</button>
+          <button id="stopBtn" class="btn-ghost" hidden>Stop</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ───────────────────────────── Mastermind ───────────────────────── -->
+  <main class="view" id="view-mastermind">
+    <header class="view-head">
+      <div>
+        <h1>Agent Mastermind</h1>
+        <p class="sub">One question, several minds in parallel. Compare, then fuse the best.</p>
+      </div>
+    </header>
+    <div class="mm-controls">
+      <textarea id="mmPrompt" rows="2" placeholder="Put a question to the panel…"></textarea>
+      <div class="mm-side">
+        <div id="mmPanelPicks" class="mm-picks"></div>
+        <button id="mmSend" class="btn-solar">Convene</button>
+      </div>
+    </div>
+    <div class="mm-lanes" id="mmLanes"></div>
+  </main>
+
+  <!-- ───────────────────────────── Goal Mode ────────────────────────── -->
+  <main class="view" id="view-goals">
+    <header class="view-head">
+      <div>
+        <h1>Goal Mode</h1>
+        <p class="sub">Hand it a goal, close the tab. It loops in a sandbox until done — a judge can verify.</p>
+      </div>
+    </header>
+    <div class="goals-layout">
+      <form class="goal-form panel" id="goalForm">
+        <label>Title<input id="goalTitle" required placeholder="Landing page for STOCKD"></label>
+        <label>Goal<textarea id="goalTask" rows="5" required placeholder="Build a single-page site with pricing table and dark theme…"></textarea></label>
+        <div class="goal-row">
+          <label>Agent<select id="goalAgent"></select></label>
+        </div>
+        <div class="goal-row">
+          <label>Engine<select id="goalEngine"></select></label>
+          <label>Max loops<input id="goalIters" type="number" min="1" max="12" value="6"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="goalAuto" checked> Auto-approve (sandboxed to the goal folder)</label>
+        <button class="btn-solar" type="submit">Launch goal</button>
+      </form>
+      <div class="goal-list" id="goalList"></div>
+    </div>
+    <div class="goal-log-panel" id="goalLogPanel" hidden>
+      <div class="glp-head"><span id="goalLogTitle"></span><button class="btn-ghost" id="goalLogClose">Close</button></div>
+      <pre id="goalLogBody"></pre>
+    </div>
+  </main>
+
+  <!-- ─────────────────────────────── Kanban ─────────────────────────── -->
+  <main class="view" id="view-kanban">
+    <header class="view-head">
+      <div>
+        <h1>Agent Kanban</h1>
+        <p class="sub">Drop a card, hand it to an agent. Cards move themselves as agents work.</p>
+      </div>
+      <form id="kanbanAdd" class="kanban-add"><input id="kanbanInput" placeholder="New task…"><button class="btn-solar">Add</button></form>
+    </header>
+    <div class="kanban-board" id="kanbanBoard"></div>
+  </main>
+
+  <!-- ───────────────────────────── Routines ─────────────────────────── -->
+  <main class="view" id="view-routines">
+    <header class="view-head">
+      <div>
+        <h1>Routines</h1>
+        <p class="sub">Agents on a timer — daily radar sweeps, recurring research, scheduled builds.</p>
+      </div>
+    </header>
+    <div class="goals-layout">
+      <form class="goal-form panel" id="routineForm">
+        <label>Title<input id="rtTitle" required placeholder="Morning AI news sweep"></label>
+        <label>Task<textarea id="rtTask" rows="4" required placeholder="Find the biggest AI news of the last 24h and write a content angle for each…"></textarea></label>
+        <div class="goal-row">
+          <label>Agent<select id="rtAgent"></select></label>
+          <label>Every (h)<input id="rtEvery" type="number" min="0.25" step="0.25" value="24"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="rtAuto"> Auto-approve runs</label>
+        <button class="btn-solar" type="submit">Save routine</button>
+      </form>
+      <div class="goal-list" id="routineList"></div>
+    </div>
+  </main>
+
+  <!-- ───────────────────────────── Workspace ────────────────────────── -->
+  <main class="view" id="view-workspace">
+    <header class="view-head">
+      <div>
+        <h1>Builds</h1>
+        <p class="sub">Every build, saved and previewable in one click. Nothing scattered.</p>
+      </div>
+      <button class="btn-ghost" id="buildsRefresh">Refresh</button>
+    </header>
+    <div class="builds-grid" id="buildsGrid"></div>
+    <div class="preview-modal" id="previewModal" hidden>
+      <div class="pm-bar"><span id="pmTitle"></span>
+        <span><a id="pmOpen" class="btn-ghost" target="_blank" rel="noopener">Open tab</a>
+        <button class="btn-ghost" id="pmClose">Close</button></span></div>
+      <iframe id="pmFrame" title="Build preview" sandbox="allow-scripts"></iframe>
+    </div>
+  </main>
+
+  <!-- ─────────────────────────────── Agents ─────────────────────────── -->
+  <main class="view" id="view-agents">
+    <header class="view-head">
+      <div>
+        <h1>Agent Roster</h1>
+        <p class="sub">Named specialists. Click one to brief it in Mission Control.</p>
+      </div>
+    </header>
+    <div class="agents-grid" id="agentsGrid"></div>
+  </main>
+
+  <!-- ─────────────────────────────── SEO ────────────────────────────── -->
+  <main class="view" id="view-seo">
+    <header class="view-head">
+      <div>
+        <h1>SEO Office</h1>
+        <p class="sub">A full SEO team on desks: strategy → keywords → briefs → articles → audits.</p>
+      </div>
+    </header>
+    <div class="office" id="seoOffice"></div>
+  </main>
+
+  <!-- ───────────────────────────── Video ────────────────────────────── -->
+  <main class="view" id="view-video">
+    <header class="view-head">
+      <div>
+        <h1>Video Studio</h1>
+        <p class="sub">Topic in → full video package out: titles, hook, script, shot list, thumbnail brief.</p>
+      </div>
+    </header>
+    <div class="office" id="videoStudio"></div>
+  </main>
+
+  <!-- ────────────────────────── Content Studio ──────────────────────── -->
+  <main class="view" id="view-studio">
+    <header class="view-head">
+      <div>
+        <h1>Content Studio</h1>
+        <p class="sub">Faceless video, X, Reddit, blog publish, viral radar, lead gen — as one-shot desks or scheduled routines.</p>
+      </div>
+    </header>
+    <div class="office" id="studioOffice"></div>
+  </main>
+
+  <!-- ──────────────────────────── Knowledge ─────────────────────────── -->
+  <main class="view" id="view-knowledge">
+    <header class="view-head">
+      <div>
+        <h1>Knowledge</h1>
+        <p class="sub" id="knowledgeSub">Search your Obsidian vault and graphify graphs. Agents ground answers here.</p>
+      </div>
+      <input id="kbSearch" class="mem-search" placeholder="Search vault + graphs…" style="width:320px">
+    </header>
+    <div class="kb-results" id="kbResults"></div>
+  </main>
+
+  <!-- ─────────────────────────── Memory Galaxy ──────────────────────── -->
+  <main class="view" id="view-galaxy">
+    <header class="view-head">
+      <div>
+        <h1>Memory</h1>
+        <p class="sub" id="vaultSub">Your vault + everything the OS did, as one galaxy.</p>
+      </div>
+      <div class="row-h">
+        <select id="galaxySource" title="Source">
+          <option value="all">Vault + OS memory</option>
+          <option value="vault">Vault only</option>
+          <option value="os">OS memory only</option>
+        </select>
+        <input id="memSearch" class="mem-search" placeholder="Search memory…">
+      </div>
+    </header>
+    <div class="galaxy-wrap">
+      <canvas id="galaxy"></canvas>
+      <div class="galaxy-hud">
+        <div class="gh-title">✦ MEMORY GALAXY</div>
+        <div class="gh-stats" id="galaxyStats">—</div>
+        <div class="gh-hint">drag to orbit · scroll to zoom · click a star · double-click to pause flight</div>
+        <div class="gh-hint">✦ brighter &amp; whiter = more recently touched</div>
+        <div class="gh-hint" id="flightState"></div>
+      </div>
+      <div class="mem-detail panel" id="memDetail" hidden></div>
+      <div class="mem-results" id="memResults" hidden></div>
+    </div>
+  </main>
+
+  <!-- ───────────────────────────── Settings ─────────────────────────── -->
+  <main class="view" id="view-settings">
+    <header class="view-head">
+      <div>
+        <h1>Settings</h1>
+        <p class="sub">Engines, third-party APIs, and where your vault lives.</p>
+      </div>
+    </header>
+    <div class="settings-layout">
+      <section class="panel set-panel">
+        <h3>Third-party APIs</h3>
+        <p class="hint">Any OpenAI-compatible endpoint: <b>OmniRoute</b>, OpenRouter, GLM coding plan, Kimi, MiniMax, Groq, Nvidia, local vLLM. Keys stay in a local file, never leave this machine, never shown again in full.</p>
+        <div class="preset-row" id="presetRow"></div>
+        <form id="customForm" class="custom-form">
+          <input id="ceName" placeholder="Name (e.g. OpenRouter free)" required>
+          <input id="ceBase" placeholder="Base URL (e.g. https://openrouter.ai/api/v1)" required>
+          <input id="ceModel" placeholder="Model id (e.g. meta-llama/llama-3.3-70b-instruct:free)" required>
+          <input id="ceKey" placeholder="API key (optional for local endpoints)" type="password" autocomplete="off">
+          <button class="btn-solar">Add engine</button>
+        </form>
+        <div id="customList" class="custom-list"></div>
+      </section>
+      <section class="panel set-panel">
+        <h3>The Loop — memory write-back</h3>
+        <p class="hint">Agents write their outputs back into your vault as structured notes, so every session starts smarter. Grounding reads the vault; the loop feeds it.</p>
+        <label class="check"><input type="checkbox" id="loopEnabled"> Write completed goals/builds to the vault</label>
+        <label class="check"><input type="checkbox" id="loopChat"> Also write substantial chat replies</label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--dim);margin-top:8px">Vault subfolder<input id="loopRoot" placeholder="AgentOS"></label>
+        <div class="row-h" style="margin-top:10px"><button class="btn-solar" id="loopSave">Save</button></div>
+        <h3 style="margin-top:18px">Journal</h3>
+        <p class="hint">One line becomes tomorrow's context.</p>
+        <form id="journalForm" class="custom-form"><input id="journalInput" placeholder="What happened / decided / blocked…"><button class="btn-solar">Log to journal</button></form>
+      </section>
+      <section class="panel set-panel">
+        <h3>Engine status</h3>
+        <div id="engineStatusList" class="custom-list"></div>
+        <h3 style="margin-top:18px">Channels</h3>
+        <p class="hint">Posting/reading CLIs the Content Studio agents can drive.</p>
+        <div id="channelList" class="custom-list"></div>
+        <h3 style="margin-top:18px">Vault</h3>
+        <p class="hint" id="vaultPathShow"></p>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="galaxy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

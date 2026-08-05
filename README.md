@@ -118,6 +118,10 @@ Do not expose the port to a network.
 
 ---
 
+## Author
+
+Orrery is mine — I'm S M Arifuzzaman, building it alongside client IT and web-dev work in Paris. I write about what I'm building at [smarifuzzaman.online](https://smarifuzzaman.online).
+
 ## License
 
 MIT. Built for people who want to own their AI stack instead of renting a dashboard.

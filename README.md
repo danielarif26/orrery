@@ -1,3 +1,26 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Orrery banner" width="100%" />
+</p>
+
+<h3 align="center">A local Agent Operating System</h3>
+
+<p align="center">
+  <img alt="License" src="https://img.shields.io/github/license/danielarif26/orrery?style=for-the-badge" />
+  <img alt="Language" src="https://img.shields.io/github/languages/top/danielarif26/orrery?style=for-the-badge" />
+  <img alt="Last Commit" src="https://img.shields.io/github/last-commit/danielarif26/orrery?style=for-the-badge" />
+  <img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge" />
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#security">Security</a> ·
+  <a href="https://github.com/danielarif26/orrery/issues">Issues</a>
+</p>
+
+---
+
 # 🪐 Orrery — a local Agent Operating System
 
 > An orrery is a mechanical model of the solar system. This one models **your AI**: every model and agent orbiting one dashboard you control.
@@ -33,6 +56,21 @@ Orrery never asks for or stores an Anthropic/OpenAI API key. Each engine authent
 **OmniRoute & other gateways:** Settings → Third-party APIs has one-click presets. Anything that speaks `POST /v1/chat/completions` (SSE streaming) works — point Orrery at your OmniRoute gateway and it routes through whatever free/paid models it fronts.
 
 > Launch Orrery **from your own terminal** so the `claude`/`codex` CLIs can read your login. Ollama and custom gateways work anywhere.
+
+```mermaid
+flowchart LR
+    UI["Dashboard UI\n(public/, galaxy.js)"] -->|WebSocket + REST| Server["server.mjs\nExpress + WebSocket"]
+    Server --> Engines["lib/engines.mjs"]
+    Engines -->|Sol| Claude["claude CLI\n(keychain login)"]
+    Engines -->|Terra| Codex["codex CLI\n(ChatGPT OAuth)"]
+    Engines -->|Luna| Ollama["Ollama\n(local, free)"]
+    Engines -->|Custom| Gateway["OpenAI-compatible gateway\n(OmniRoute, OpenRouter, ...)"]
+    Server --> Knowledge["lib/knowledge.mjs"]
+    Knowledge --> Vault["lib/vault.mjs\nObsidian vault"]
+    Knowledge --> Graphify["lib/graphify.mjs\ngraphify graph"]
+    Server --> Writeback["lib/writeback.mjs\nThe Loop"]
+    Writeback --> Vault
+```
 
 ---
 
@@ -125,3 +163,12 @@ Orrery is mine — I'm S M Arifuzzaman, building it alongside client IT and web-
 ## License
 
 MIT. Built for people who want to own their AI stack instead of renting a dashboard.
+
+---
+
+<p align="center">
+  <sub>Made by <a href="https://smarifuzzaman.online">S M Arifuzzaman</a></sub><br/>
+  <a href="https://x.com/shuvro_jaman">🐦 X</a> ·
+  <a href="https://www.instagram.com/shuvroz">📸 Instagram</a> ·
+  <a href="https://www.youtube.com/@secretaihub">▶️ YouTube (SecretAIHub)</a>
+</p>

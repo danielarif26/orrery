@@ -1,5 +1,6 @@
 <p align="center">
   <img src="assets/banner.svg" alt="Orrery banner" width="100%" />
+<img src="assets/hero.jpg" alt="brass mechanical solar system" width="100%">
 </p>
 
 <h3 align="center">A local Agent Operating System</h3>
